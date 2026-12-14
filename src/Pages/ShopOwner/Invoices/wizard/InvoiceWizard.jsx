@@ -329,7 +329,8 @@ export default function InvoiceWizard({ open, mode = "create", invoice, onClose,
                 created ? null : (
                     <div className="so-wz-foot">
                         <span className="so-hint">
-                            {formatMoney(amounts.withGst)} total · {items.length} item{items.length === 1 ? "" : "s"}
+                            {/* {formatMoney(amounts.withGst)} total · {items.length} item{items.length === 1 ? "" : "s"} */}
+                            {formatMoney(amounts.roundedTotal)} total · {items.length} item{items.length === 1 ? "" : "s"}
                         </span>
                         <div className="so-actions">
                             {step > 0 && (

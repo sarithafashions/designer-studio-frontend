@@ -67,8 +67,11 @@ export const previewAmounts = (items, { discount = 0, advancePaid = 0, customerS
     const sgst = cgst;
     const igst = intra ? 0 : round2((taxable * 5) / 100);
     const withGst = round2(taxable + cgst + sgst + igst);
+    // The invoice preview shows whole rupees: 50 paise and above rounds up.
+    const roundedTotal = Math.round(withGst);
+    const roundOff = round2(roundedTotal - withGst);
     const advance = round2(Number(advancePaid) || 0);
-    return { total, discount: disc, taxable, cgst, sgst, igst, intra, withGst, advance, balance: round2(withGst - advance) };
+    return { total, discount: disc, taxable, cgst, sgst, igst, intra, withGst, roundOff, roundedTotal, advance, balance: round2(roundedTotal - advance) };
 };
 
 /** Validation helpers mirroring the backend rules. */

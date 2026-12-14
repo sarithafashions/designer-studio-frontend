@@ -398,8 +398,14 @@ export function PaymentStep({ payment, setPayment, methods, amounts, items, cust
                             <dd>{formatMoney(amounts.igst)}</dd>
                         </>
                     )}
+                    {amounts.roundOff !== 0 && (
+                        <>
+                            <dt>Round off</dt>
+                            <dd>{formatMoney(amounts.roundOff)}</dd>
+                        </>
+                    )}
                     <dt className="so-dl-total">Total</dt>
-                    <dd className="so-dl-total">{formatMoney(amounts.withGst)}</dd>
+                    <dd className="so-dl-total">{formatMoney(amounts.roundedTotal)}</dd>
                     {!isEdit && (
                         <>
                             <dt>Advance</dt>
