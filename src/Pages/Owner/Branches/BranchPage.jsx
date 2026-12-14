@@ -917,7 +917,7 @@ export default function BranchPage() {
                                 <Button size="sm" onClick={() => setModal("petty")}>
                                     <FiPlusCircle aria-hidden /> Add petty cash
                                 </Button>
-                                <Button size="sm" onClick={() => setModal({ type: "new" })}>
+                                <Button size="sm" onClick={() => setModal("staff")}>
                                     <FiUserPlus aria-hidden /> New staff
                                 </Button>
                             </div>
@@ -985,6 +985,43 @@ export default function BranchPage() {
                         onSubmit={async ({ amount }) => {
                             await addBranchPettyCash(shopId, amount);
                             changed(`${formatMoney(amount)} added to petty cash`);
+                        }}
+                    />
+                    <FormModal
+                        open={modal === "staff"}
+                        title={`New staff in ${s.shopName || "this branch"}`}
+                        submitLabel="Create account"
+                        intro="Creates a login for the staff member in this branch."
+                        fields={[
+                            { name: "name", label: "Name", required: true },
+                            {
+                                name: "role",
+                                label: "Role",
+                                type: "select",
+                                required: true,
+                                options: STAFF_ROLES,
+                            },
+                            { name: "email", label: "Email (login)", type: "email", required: true },
+                            {
+                                name: "password",
+                                label: "Password",
+                                type: "password",
+                                required: true,
+                                hint: "8+ characters, a letter and a digit",
+                            },
+                            { name: "phone", label: "Phone", type: "phone" },
+                            { name: "salary", label: "Salary (₹ / month)", type: "money" },
+                            { name: "address", label: "Address", type: "textarea" },
+                        ]}
+                        onClose={() => setModal("")}
+                        onSubmit={async ({ role, ...values }) => {
+                            await createUser({
+                                ...values,
+                                roles: [role],
+                                shopId,
+                            });
+
+                            changed(`${values.name} added to ${s.shopName}`);
                         }}
                     />
                 </>
