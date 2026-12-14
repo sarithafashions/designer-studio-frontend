@@ -213,9 +213,9 @@ const Login = () => {
                             </div>
                         </div>
 
-                        <div className="lg-row">
+                        {/* <div className="lg-row">
                             <a href="/forgot-password" className="lg-link">Forgot password?</a>
-                        </div>
+                        </div> */}
 
                         {error && (
                             <div className="lg-error" role="alert">
