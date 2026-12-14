@@ -917,7 +917,7 @@ export default function BranchPage() {
                                 <Button size="sm" onClick={() => setModal("petty")}>
                                     <FiPlusCircle aria-hidden /> Add petty cash
                                 </Button>
-                                <Button size="sm" onClick={() => setModal({ type: "staff" })}>
+                                <Button size="sm" onClick={() => setModal("staff")}>
                                     <FiUserPlus aria-hidden /> New staff
                                 </Button>
                             </div>

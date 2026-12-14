@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
 
     server: {
-      allowedHosts: [backendURL, frontendURL],
+      allowedHosts: [backendURL, frontendURL, "frontend.arulsampath.in"],
       port: 5173,
       open: true,
       host: true,
