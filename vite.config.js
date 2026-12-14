@@ -9,6 +9,17 @@ export default defineConfig(({ mode }) => {
 
   const backendURL = process.env.VITE_API_BASE_URL || env.VITE_API_BASE_URL
   const frontendURL = process.env.VITE_FRONTEND_URL || env.VITE_FRONTEND_URL
+  const allowedHosts = [backendURL, frontendURL].flatMap((value) => {
+    if (!value) return []
+
+    try {
+      return [new URL(value).hostname]
+    } catch {
+      // Ignore unset or malformed URLs so config loading (including builds)
+      // does not fail before Vite starts.
+      return []
+    }
+  })
 
   return {
     plugins: [
@@ -44,8 +55,7 @@ export default defineConfig(({ mode }) => {
 
     server: {
       allowedHosts: [
-        new URL(backendURL).hostname,
-        new URL(frontendURL).hostname
+        ...allowedHosts
       ],
       port: 5173,
       open: true,
